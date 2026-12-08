@@ -130,7 +130,9 @@ img{max-width:100%}
 .mo{display:inline-flex;align-items:center;gap:7px;min-height:24px;padding:3px 8px 3px 7px;background:none;border:1.5px solid var(--navy);border-radius:0;color:var(--navy);font-family:var(--mono);font-weight:500;font-size:11px;line-height:1;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
 .mo svg{width:9px;height:9px;flex:none;fill:currentColor}
 .mo:hover{background:rgba(16,30,78,.08)}
-.mo[aria-pressed="true"]{background:var(--navy);color:var(--paper)}
+.mo-b,.mo-i2{display:none}
+.motion-off .mo-a,.motion-off .mo-i1{display:none}
+.motion-off .mo-b,.motion-off .mo-i2{display:inline}
 .mo-x{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (min-width:1280px){.mo-x{position:static;width:auto;height:auto;overflow:visible;clip:auto}}
 .meter span:first-child{min-width:4ch;font-size:13px}
@@ -421,7 +423,8 @@ html.motion-off{scroll-behavior:auto}
     </nav>
     <div class="hud">
       <p class="meter m" aria-hidden="true"><span id="mv">0.00</span><span class="meter-of">/ 1.00</span></p>
-      <button type="button" class="mo" id="motion" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 10 10"><path d="M1.5 1h2.6v8H1.5zM5.9 1h2.6v8H5.9z"/></svg><span>Pause<span class="mo-x"> animations</span></span></button>
+      <button type="button" class="mo" id="motion"><svg aria-hidden="true" viewBox="0 0 10 10"><path class="mo-i1" d="M1.5 1h2.6v8H1.5zM5.9 1h2.6v8H5.9z"/><path class="mo-i2" d="M2 1l7 4-7 4z"/></svg><span class="mo-a">Pause</span><span class="mo-b">Play</span><span class="mo-x"> animations</span></button>
+      <p class="sr" id="motion-msg" role="status"></p>
     </div>
     <a class="btn btn-sm hdr-cta" href="#contact"><span>Contact Us</span><i><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></i></a>
     <button type="button" class="burger" id="menu-open" aria-expanded="false" aria-controls="menu"><span class="m">Menu</span><i aria-hidden="true"></i></button>
@@ -791,11 +794,10 @@ html.motion-off{scroll-behavior:auto}
   function setMotion(p, save) {
     paused = p;
     doc.classList.toggle('motion-off', p);
-    motionBtn.setAttribute('aria-pressed', p ? 'true' : 'false');
+    $('motion-msg').textContent = p ? 'Animations paused' : 'Animations playing';
     if (save) { try { localStorage.setItem('z21-motion', p ? 'paused' : 'playing'); } catch (e) { /* not remembered */ } }
     motionSubs.forEach(function (f) { f(p); });
   }
-  motionBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
   motionBtn.addEventListener('click', function () { setMotion(!paused, true); });
 
   /* Both quote lines end on the same edge */
