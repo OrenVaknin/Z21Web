@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Z21 Projects – Zero to One (Copy)</title>
+<title>Z21 Projects – Zero to One</title>
 <meta name="description" content="Z21 Projects delivers military and secure construction, integrated logistics, base life support and project management for defense and government clients in Israel.">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
@@ -87,7 +87,7 @@ img{max-width:100%}
 .w{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--pad)}
 .d{font-family:var(--display);font-stretch:92%;font-weight:700;line-height:1.06;letter-spacing:-.02em;margin:0;text-wrap:balance}
 .m{font-family:var(--mono);font-weight:500;font-size:12px;line-height:1.5;letter-spacing:.09em;text-transform:uppercase;margin:0}
-.grad{background:linear-gradient(90deg,var(--teal),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad{background:linear-gradient(90deg,var(--teal),#299E4C);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ar{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:square;stroke-linejoin:miter}
 .skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--navy);color:var(--paper);padding:12px 18px;font-weight:600}
 .skip:focus{left:0}
@@ -125,9 +125,18 @@ img{max-width:100%}
 .ext{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:square}
 .menu nav .ext{width:.42em;height:.42em;margin-left:.3em;stroke-width:1.4;vertical-align:.3em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.meter{display:flex;gap:8px;align-items:baseline;font-variant-numeric:tabular-nums;padding-left:clamp(14px,2.4vw,36px);border-left:1px solid var(--rule)}
+.hud{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding-left:clamp(14px,2.4vw,36px);border-left:1px solid var(--rule)}
+.meter{display:flex;gap:8px;align-items:baseline;font-variant-numeric:tabular-nums}
+.mo{display:inline-flex;align-items:center;gap:7px;min-height:24px;padding:3px 8px 3px 7px;background:none;border:1.5px solid var(--navy);border-radius:0;color:var(--navy);font-family:var(--mono);font-weight:500;font-size:11px;line-height:1;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+.mo svg{width:9px;height:9px;flex:none;fill:currentColor}
+.mo:hover{background:rgba(16,30,78,.08)}
+.mo-b,.mo-i2{display:none}
+.motion-off .mo-a,.motion-off .mo-i1{display:none}
+.motion-off .mo-b,.motion-off .mo-i2{display:inline}
+.mo-x{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (min-width:1280px){.mo-x{position:static;width:auto;height:auto;overflow:visible;clip:auto}}
 .meter span:first-child{min-width:4ch;font-size:13px}
-.meter-of{opacity:.5}
+.meter-of{opacity:.65}
 .hdr-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--rule)}
 .hdr-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--green));transform-origin:left;transform:scaleX(0)}
 .burger{display:none;align-items:center;gap:10px;background:none;border:0;padding:10px 0 10px 6px;color:var(--navy);cursor:pointer}
@@ -193,7 +202,8 @@ img{max-width:100%}
 .tick-l{display:flex;align-items:center;padding:0 clamp(16px,2vw,30px) 0 var(--pad);border-right:1px solid var(--rule-inv);color:var(--mint);white-space:nowrap}
 .tick-v{overflow:hidden;padding:clamp(16px,1.6vw,22px) 0}
 .tick-r{display:flex;width:max-content;animation:marq 40s linear infinite}
-.tick-v:hover .tick-r{animation-play-state:paused}
+.tick-v:hover .tick-r,.tick:focus-within .tick-r,.motion-off .tick-r{animation-play-state:paused}
+.tick:focus-visible{outline:3px solid var(--mint);outline-offset:-3px}
 .tick-r ul{display:flex;align-items:center;margin:0;padding:0;list-style:none}
 .tick-r li{display:flex;align-items:center;gap:clamp(18px,2.2vw,34px);padding-right:clamp(18px,2.2vw,34px);font-size:clamp(17px,1.6vw,23px);font-weight:600;letter-spacing:-.005em;white-space:nowrap}
 .tick-r .ar{font-size:.72em;color:var(--green)}
@@ -214,8 +224,8 @@ img{max-width:100%}
 .cap:nth-child(4) .cap-btn{grid-column:4}
 .cap-btn::after{content:"";position:absolute;left:0;top:-2px;width:100%;height:2px;background:linear-gradient(90deg,var(--teal),var(--green));transform-origin:left;transform:scaleX(0)}
 .cap.on .cap-btn::after{transform:scaleX(1)}
-.cap-btn .m{padding-top:.3em;opacity:.6;transition:color .25s,opacity .25s}
-.cap-t{font-size:clamp(16px,1.5vw,22px);line-height:1.2;opacity:.45;transition:opacity .25s}
+.cap-btn .m{padding-top:.3em;opacity:.65;transition:color .25s,opacity .25s}
+.cap-t{font-size:clamp(16px,1.5vw,22px);line-height:1.2;opacity:.5;transition:opacity .25s}
 .cap-btn:hover .cap-t{opacity:.8}
 .cap.on .cap-t{opacity:1}
 .cap.on .cap-btn .m{opacity:1;color:var(--green-ink)}
@@ -237,6 +247,9 @@ img{max-width:100%}
   .caps.auto:hover .cap.on .cap-btn::after,.caps.auto:focus-within .cap.on .cap-btn::after{animation-play-state:paused}
 }
 @keyframes capbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* paused: intro motion settles at its final state, nothing loops */
+html.motion-off{scroll-behavior:auto}
+.motion-off .fit,.motion-off .ln.dim,.motion-off .trk-f,.motion-off .trk-a,.motion-off .trk-s li,.motion-off .caps .cap-btn::after{animation:none}
 
 /* track record */
 .inv{background:var(--navy);color:var(--paper)}
@@ -287,7 +300,7 @@ img{max-width:100%}
 .form{background:var(--paper);color:var(--navy);padding:clamp(20px,2.2vw,32px);display:grid;gap:18px;max-width:540px}
 .f-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
 .f label,.chips legend{display:block;margin-bottom:4px;padding:0}
-.f input,.f textarea{display:block;width:100%;border:0;border-bottom:2px solid rgba(16,30,78,.32);border-radius:0;background:transparent;color:var(--navy);font-family:var(--body);font-size:18px;font-weight:500;line-height:1.4;padding:8px 0 10px;transition:border-color .2s,box-shadow .2s}
+.f input,.f textarea{display:block;width:100%;border:0;border-bottom:2px solid rgba(16,30,78,.5);border-radius:0;background:transparent;color:var(--navy);font-family:var(--body);font-size:18px;font-weight:500;line-height:1.4;padding:8px 0 10px;transition:border-color .2s,box-shadow .2s}
 .f textarea{resize:vertical;min-height:72px}
 .f input:focus,.f textarea:focus{outline:none;border-bottom-color:var(--teal);box-shadow:0 2px 0 var(--teal)}
 .f [aria-invalid="true"]{border-bottom-color:#B3261E}
@@ -303,6 +316,9 @@ img{max-width:100%}
 .chip input:focus-visible+span{outline:3px solid var(--teal);outline-offset:2px}
 .form-err{margin:0;padding:12px 14px;border:1.5px solid #B3261E;color:#B3261E;font-size:14.5px;font-weight:500}
 .form .btn{justify-self:start}
+.f-req{margin:0;font-size:14px;font-weight:500}
+.f-note{margin:0;font-size:14px;line-height:1.55;color:var(--navy)}
+.f-note a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .sent{background:var(--paper);color:var(--navy);padding:clamp(22px,2.6vw,36px);max-width:540px}
 .sent h3{font-size:clamp(24px,2.3vw,34px);margin:14px 0 12px}
 .sent p{margin:0 0 26px;max-width:30em}
@@ -313,7 +329,7 @@ img{max-width:100%}
 .ftr-g .in{display:grid}
 .ftr-kw{list-style:none;margin:0;padding:0;font-size:13.5px;line-height:1.75;color:rgba(242,240,235,.62)}
 .ftr-kw li{display:inline;white-space:nowrap}
-.ftr-kw li:not(:last-child)::after{content:"\00A0\00B7";color:rgba(123,227,166,.6)}
+.ftr-kw li:not(:last-child)::after{content:"\00A0\00B7";color:rgba(123,227,166,.62)}
 .ftr-g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.9fr) minmax(0,1.4fr) minmax(0,1.7fr);gap:clamp(28px,4vw,72px);}
 .ftr-logo{display:inline-block}
 .ftr-logo img{display:block;height:54px;width:auto}
@@ -328,12 +344,15 @@ img{max-width:100%}
 .ftr-b p{margin:0}
 .ftr-b a{color:var(--paper);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
 .ftr-b a:hover{color:var(--mint)}
+.ftr-legal{display:flex;flex-wrap:wrap;gap:4px 24px}
+.ftr-legal a{display:inline-block;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.ftr-legal [lang="he"]{font-family:Arial,'Segoe UI',sans-serif;font-size:14px}
 
 /* phone and tablet */
 @media (max-width:899px){
   .nav,.hdr-cta{display:none}
   .burger{display:flex}
-  .meter{margin-left:auto;border-left:0;padding-left:0}
+  .hud{margin-left:auto;border-left:0;padding-left:0}
   .hero-g{grid-template-columns:minmax(0,1fr);gap:22px}
   .hero-main{grid-template-columns:minmax(0,1fr)}
   .hero-h{font-size:calc((100vw - 2*var(--pad))/11.05)}
@@ -387,6 +406,7 @@ img{max-width:100%}
   .tick-r ul[aria-hidden]{display:none}
 }
 </style>
+<script>(function(){var p=false;try{p=localStorage.getItem('z21-motion')==='paused'}catch(e){}if(p||window.matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion-off')})();</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ar" viewBox="0 0 24 24"><path d="M3 12h16M13 5.5l6.5 6.5-6.5 6.5"/></symbol></svg>
@@ -401,7 +421,11 @@ img{max-width:100%}
       <a href="#about">About</a>
       <a class="nav-ext" href="#" target="_blank" rel="noopener">Explore Israel<svg class="ext" aria-hidden="true" viewBox="0 0 12 12"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7"/></svg><span class="sr">(opens in a new tab)</span></a>
     </nav>
-    <p class="meter m" aria-hidden="true"><span id="mv">0.00</span><span class="meter-of">/ 1.00</span></p>
+    <div class="hud">
+      <p class="meter m" aria-hidden="true"><span id="mv">0.00</span><span class="meter-of">/ 1.00</span></p>
+      <button type="button" class="mo" id="motion"><svg aria-hidden="true" viewBox="0 0 10 10"><path class="mo-i1" d="M1.5 1h2.6v8H1.5zM5.9 1h2.6v8H5.9z"/><path class="mo-i2" d="M2 1l7 4-7 4z"/></svg><span class="mo-a">Pause</span><span class="mo-b">Play</span><span class="mo-x"> animations</span></button>
+      <p class="sr" id="motion-msg" role="status"></p>
+    </div>
     <a class="btn btn-sm hdr-cta" href="#contact"><span>Contact Us</span><i><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></i></a>
     <button type="button" class="burger" id="menu-open" aria-expanded="false" aria-controls="menu"><span class="m">Menu</span><i aria-hidden="true"></i></button>
   </div>
@@ -460,7 +484,7 @@ img{max-width:100%}
 </section>
 
 <!-- TRUSTED ON PROGRAMS WITH -->
-<section class="tick" aria-label="Trusted on programs with">
+<section class="tick" aria-label="Trusted on programs with" tabindex="0">
   <p class="m tick-l">Trusted on programs with</p>
   <div class="tick-v">
     <div class="tick-r">
@@ -661,46 +685,48 @@ img{max-width:100%}
     <div>
       <div id="form-wrap">
         <form class="form" id="form" novalidate>
+          <p class="f-req">All fields are required.</p>
           <div class="f-row">
             <div class="f">
               <label class="m" for="f-name">Name</label>
-              <input id="f-name" name="name" type="text" autocomplete="name">
-              <p class="err" id="err-name" role="alert" hidden></p>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name">
+              <p class="err" id="err-name" hidden></p>
             </div>
             <div class="f">
               <label class="m" for="f-org">Organization</label>
-              <input id="f-org" name="org" type="text" autocomplete="organization">
-              <p class="err" id="err-org" role="alert" hidden></p>
+              <input id="f-org" name="org" type="text" autocomplete="organization" required aria-describedby="err-org">
+              <p class="err" id="err-org" hidden></p>
             </div>
           </div>
           <div class="f">
             <label class="m" for="f-email">Email</label>
-            <input id="f-email" name="email" type="email" autocomplete="email">
-            <p class="err" id="err-email" role="alert" hidden></p>
+            <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="err-email">
+            <p class="err" id="err-email" hidden></p>
           </div>
-          <fieldset class="chips" id="f-type">
+          <fieldset class="chips" id="f-type" role="radiogroup" aria-required="true" aria-describedby="err-ptype">
             <legend class="m">Project type</legend>
             <div class="chips-in">
-              <label class="chip"><input id="pt-construction" type="radio" name="ptype" value="construction"><span>Military &amp; secure construction</span></label>
-              <label class="chip"><input id="pt-logistics" type="radio" name="ptype" value="logistics"><span>Integrated logistics</span></label>
-              <label class="chip"><input id="pt-facilities" type="radio" name="ptype" value="facilities"><span>Facilities, IT &amp; life support</span></label>
-              <label class="chip"><input id="pt-management" type="radio" name="ptype" value="management"><span>Program &amp; project management</span></label>
-              <label class="chip"><input id="pt-other" type="radio" name="ptype" value="other"><span>Other</span></label>
+              <label class="chip"><input id="pt-construction" type="radio" name="ptype" value="construction" required><span>Military &amp; secure construction</span></label>
+              <label class="chip"><input id="pt-logistics" type="radio" name="ptype" value="logistics" required><span>Integrated logistics</span></label>
+              <label class="chip"><input id="pt-facilities" type="radio" name="ptype" value="facilities" required><span>Facilities, IT &amp; life support</span></label>
+              <label class="chip"><input id="pt-management" type="radio" name="ptype" value="management" required><span>Program &amp; project management</span></label>
+              <label class="chip"><input id="pt-other" type="radio" name="ptype" value="other" required><span>Other</span></label>
             </div>
-            <p class="err" id="err-ptype" role="alert" hidden></p>
+            <p class="err" id="err-ptype" hidden></p>
           </fieldset>
           <div class="f">
             <label class="m" for="f-msg">Message</label>
-            <textarea id="f-msg" name="message" rows="3"></textarea>
-            <p class="err" id="err-message" role="alert" hidden></p>
+            <textarea id="f-msg" name="message" rows="3" required aria-describedby="err-message"></textarea>
+            <p class="err" id="err-message" hidden></p>
           </div>
+          <p class="f-note">Z21 Projects Ltd. will use the details you submit only to respond to your inquiry and to manage our business relationship with you. You are not legally required to provide them, but without them we cannot respond. Your details may be processed on our behalf by our service providers (such as email and hosting). You can request access to or correction of your details at <a href="mailto:oren.v@z21projects.com">oren.v@z21projects.com</a>. See our <a href="privacy.html">Privacy Policy</a>.</p>
           <p class="form-err" id="form-err" role="alert" hidden>Some fields need attention. Check the messages above and submit again.</p>
           <button type="submit" class="btn"><span>Send message</span><i><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></i></button>
         </form>
       </div>
       <div class="sent" id="sent" role="status" hidden>
         <p class="m">Form status</p>
-        <h3 class="d">Thank you for your interest</h3>
+        <h3 class="d" id="sent-h" tabindex="-1">Thank you for your interest</h3>
         <p>Online submission is not active yet.</p>
         <button type="button" class="tl" id="form-back" style="background:none;border:0;border-bottom:2px solid currentColor;cursor:pointer">Back to the form</button>
       </div>
@@ -745,7 +771,13 @@ img{max-width:100%}
     </div>
     <div class="ftr-b">
       <p>© 2026 Z21 Projects Ltd. All rights reserved.</p>
-      <a class="m" href="#top">Back to 0.00<svg class="ar" aria-hidden="true" style="transform:rotate(-90deg)"><use href="#ar"/></svg></a>
+      <nav class="ftr-legal" aria-label="Legal">
+        <a href="accessibility.html">Accessibility statement</a>
+        <a href="accessibility.html#he" lang="he" dir="rtl">הצהרת נגישות</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="privacy.html#he" lang="he" dir="rtl">מדיניות פרטיות</a>
+      </nav>
+      <a class="m" href="#top">Back to 0.00<span class="sr"> (top of page)</span><svg class="ar" aria-hidden="true" style="transform:rotate(-90deg)"><use href="#ar"/></svg></a>
     </div>
   </div>
 </footer>
@@ -756,6 +788,18 @@ img{max-width:100%}
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var desk = window.matchMedia('(min-width: 900px)');
   var $ = function (id) { return document.getElementById(id); };
+
+  /* Pause control (WCAG 2.2.2): one switch for the ticker, every canvas loop, the capability auto-advance
+     and the short intro effects. Starts paused for reduced motion; the choice is remembered when storage allows. */
+  var paused = doc.classList.contains('motion-off'), motionSubs = [], motionBtn = $('motion');
+  function setMotion(p, save) {
+    paused = p;
+    doc.classList.toggle('motion-off', p);
+    $('motion-msg').textContent = p ? 'Animations paused' : 'Animations playing';
+    if (save) { try { localStorage.setItem('z21-motion', p ? 'paused' : 'playing'); } catch (e) { /* not remembered */ } }
+    motionSubs.forEach(function (f) { f(p); });
+  }
+  motionBtn.addEventListener('click', function () { setMotion(!paused, true); });
 
   /* Both quote lines end on the same edge */
   function flush() {
@@ -772,9 +816,10 @@ img{max-width:100%}
   /* Z21 reads as Zero to One */
   (function () {
     var el = $('dec'), final = 'Zero to One', pool = 'Z21ZERO01TOONE';
-    if (reduce || !el) return;
+    if (reduce || paused || !el) return;
     var frame = 0, total = 26;
     function tick() {
+      if (paused) { el.textContent = final; return; }
       var out = '';
       for (var i = 0; i < final.length; i++) {
         if (final[i] === ' ') out += ' ';
@@ -844,6 +889,12 @@ img{max-width:100%}
     a.addEventListener('click', function () { setMenu(false); });
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) setMenu(false, true); });
+  menu.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab') return;
+    var f = menu.querySelectorAll('a[href],button'), first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
   var onDesk = function () { if (desk.matches && !menu.hidden) setMenu(false); };
   if (desk.addEventListener) desk.addEventListener('change', onDesk); else if (desk.addListener) desk.addListener(onDesk);
 
@@ -858,7 +909,8 @@ img{max-width:100%}
     });
     vizKick.forEach(function (f) { f(); });
   }
-  function takeOver() { capsEl.classList.remove('auto'); }
+  var tookOver = false;
+  function takeOver() { tookOver = true; capsEl.classList.remove('auto'); }
   caps.forEach(function (c, i) {
     var b = c.querySelector('.cap-btn');
     b.addEventListener('click', function () {
@@ -870,7 +922,8 @@ img{max-width:100%}
       if (e.animationName === 'capbar' && capsEl.classList.contains('auto')) setCap((i + 1) % caps.length);
     });
   });
-  if (!reduce) capsEl.classList.add('auto');
+  if (!reduce && !paused) capsEl.classList.add('auto');
+  motionSubs.push(function (p) { if (p) capsEl.classList.remove('auto'); else if (!tookOver) capsEl.classList.add('auto'); });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
     capsEl.classList.toggle('inview', es[0].isIntersecting);
   }, { threshold: 0.35 }).observe(capsEl);
@@ -1001,18 +1054,18 @@ img{max-width:100%}
       g.dot(top, Math.max(3, g.u * 0.14), GREEN, alpha);
     };
 
-    var t = cfg.t0 || 0, prev = 0, running = false, visible = true, raf;
+    var t = cfg.t0 || 0, prev = 0, running = false, visible = true, raf, ran = false;
     function draw(tt, still) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
       ctx.lineJoin = 'round'; ctx.lineCap = 'round';
       g.u = g.u; cfg.draw(g, tt, !!still);
     }
-    function live() { return !reduce && visible && !document.hidden && (!cfg.gate || cfg.gate()); }
+    function live() { return !paused && visible && !document.hidden && (!cfg.gate || cfg.gate()); }
     function frame(now) {
       if (!running) return;
       var dt = prev ? Math.min(0.1, (now - prev) / 1000) : 0;
-      prev = now; t += dt;
+      prev = now; t += dt; ran = true;
       draw(t);
       raf = requestAnimationFrame(frame);
     }
@@ -1020,7 +1073,7 @@ img{max-width:100%}
     function stop() { running = false; cancelAnimationFrame(raf); }
     function refresh() {
       if (!size()) { stop(); return; }
-      if (reduce) draw(cfg.still, true); else if (!running) draw(t);
+      if (paused) draw(ran ? t : cfg.still, !ran); else if (!running) draw(t);
       start();
     }
     refresh();
@@ -1030,10 +1083,11 @@ img{max-width:100%}
       visible = es[0].isIntersecting; if (visible) start(); else stop();
     }).observe(cv);
     document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+    motionSubs.push(function (p) { if (p) stop(); else start(); });
     return {
       kick: function () {
         if (cfg.gate && !cfg.gate()) { stop(); return; }
-        t = cfg.t0 || 0; stop(); refresh();
+        t = cfg.t0 || 0; ran = false; stop(); refresh();
       }
     };
   }
@@ -1578,6 +1632,7 @@ img{max-width:100%}
     var prefix = el.getAttribute('data-prefix') || '';
     var t0 = performance.now(), dur = 1600;
     function step(t) {
+      if (paused) { el.textContent = prefix + to.toLocaleString('en-US'); return; }
       var p = Math.min(1, (t - t0) / dur);
       var e = 1 - Math.pow(1 - p, 4);
       el.textContent = prefix + Math.round(to * e).toLocaleString('en-US');
@@ -1587,7 +1642,7 @@ img{max-width:100%}
   }
   if (!reduce && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); runCounter(e.target); } });
+      es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); if (!paused) runCounter(e.target); } });
     }, { threshold: 0.5 });
     Array.prototype.forEach.call(document.querySelectorAll('[data-count-to]'), function (c) {
       if (c.getBoundingClientRect().top > window.innerHeight) io.observe(c);
@@ -1611,13 +1666,20 @@ img{max-width:100%}
       var msg = $('err-' + n), el = form.elements[n];
       msg.textContent = errors[n] || '';
       msg.hidden = !errors[n];
-      if (el && el.setAttribute) el.setAttribute('aria-invalid', errors[n] ? 'true' : 'false');
+      var list = el && !el.tagName && el.length ? Array.prototype.slice.call(el) : [el];
+      list.forEach(function (x) { if (x && x.setAttribute) x.setAttribute('aria-invalid', errors[n] ? 'true' : 'false'); });
+      if (n === 'ptype') $('f-type').setAttribute('aria-invalid', errors[n] ? 'true' : 'false');
     });
     var bad = Object.keys(errors).length > 0;
     $('form-err').hidden = !bad;
-    if (!bad) { $('form-wrap').hidden = true; $('sent').hidden = false; }
+    if (bad) {
+      var firstBad = ['name', 'org', 'email', 'ptype', 'message'].filter(function (n) { return errors[n]; })[0];
+      var target = form.elements[firstBad];
+      if (target && !target.tagName) target = target[0];
+      if (target) target.focus();
+    } else { $('form-wrap').hidden = true; $('sent').hidden = false; $('sent-h').focus(); }
   });
-  $('form-back').addEventListener('click', function () { $('sent').hidden = true; $('form-wrap').hidden = false; });
+  $('form-back').addEventListener('click', function () { $('sent').hidden = true; $('form-wrap').hidden = false; $('f-name').focus(); });
 })();
 </script>
 </body>
