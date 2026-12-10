@@ -319,6 +319,9 @@ html.motion-off{scroll-behavior:auto}
 .f-req{margin:0;font-size:14px;font-weight:500}
 .f-note{margin:0;font-size:14px;line-height:1.55;color:var(--navy)}
 .f-note a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.form-err a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.btn[aria-disabled="true"]{cursor:progress}
 .sent{background:var(--paper);color:var(--navy);padding:clamp(22px,2.6vw,36px);max-width:540px}
 .sent h3{font-size:clamp(24px,2.3vw,34px);margin:14px 0 12px}
 .sent p{margin:0 0 26px;max-width:30em}
@@ -684,23 +687,23 @@ html.motion-off{scroll-behavior:auto}
     </div>
     <div>
       <div id="form-wrap">
-        <form class="form" id="form" novalidate>
+        <form class="form" id="form" novalidate data-endpoint="">
           <p class="f-req">All fields are required.</p>
           <div class="f-row">
             <div class="f">
               <label class="m" for="f-name">Name</label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name">
+              <input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required aria-describedby="err-name">
               <p class="err" id="err-name" hidden></p>
             </div>
             <div class="f">
               <label class="m" for="f-org">Organization</label>
-              <input id="f-org" name="org" type="text" autocomplete="organization" required aria-describedby="err-org">
+              <input id="f-org" name="org" type="text" autocomplete="organization" maxlength="160" required aria-describedby="err-org">
               <p class="err" id="err-org" hidden></p>
             </div>
           </div>
           <div class="f">
             <label class="m" for="f-email">Email</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="err-email">
+            <input id="f-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="err-email">
             <p class="err" id="err-email" hidden></p>
           </div>
           <fieldset class="chips" id="f-type" role="radiogroup" aria-required="true" aria-describedby="err-ptype">
@@ -716,18 +719,23 @@ html.motion-off{scroll-behavior:auto}
           </fieldset>
           <div class="f">
             <label class="m" for="f-msg">Message</label>
-            <textarea id="f-msg" name="message" rows="3" required aria-describedby="err-message"></textarea>
+            <textarea id="f-msg" name="message" rows="3" maxlength="4000" required aria-describedby="err-message"></textarea>
             <p class="err" id="err-message" hidden></p>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="f-web">Leave this field empty</label>
+            <input id="f-web" name="website" type="text" tabindex="-1" autocomplete="off">
           </div>
           <p class="f-note">Z21 Ltd. will use the details you submit only to respond to your inquiry and to manage our business relationship with you. You are not legally required to provide them, but without them we cannot respond. Your details may be processed on our behalf by our service providers (such as email and hosting). You can request access to or correction of your details at <a href="mailto:oren.v@z21projects.com">oren.v@z21projects.com</a>. See our <a href="privacy.html">Privacy Policy</a>.</p>
           <p class="form-err" id="form-err" role="alert" hidden>Some fields need attention. Check the messages above and submit again.</p>
+          <p class="form-err" id="send-err" role="alert" hidden>We could not send your message. Please try again in a moment, or email us at <a href="mailto:oren.v@z21projects.com">oren.v@z21projects.com</a>.</p>
           <button type="submit" class="btn"><span>Send message</span><i><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></i></button>
         </form>
       </div>
       <div class="sent" id="sent" role="status" hidden>
         <p class="m">Form status</p>
-        <h3 class="d" id="sent-h" tabindex="-1">Thank you for your interest</h3>
-        <p>Online submission is not active yet.</p>
+        <h3 class="d" id="sent-h" tabindex="-1">Thank you for your message</h3>
+        <p>We received your details and will get back to you soon.</p>
         <button type="button" class="tl" id="form-back" style="background:none;border:0;border-bottom:2px solid currentColor;cursor:pointer">Back to the form</button>
       </div>
     </div>
@@ -1649,10 +1657,33 @@ html.motion-off{scroll-behavior:auto}
     });
   }
 
-  /* Contact form: the page has nowhere to send it, so it never claims a message went out */
-  var form = $('form');
+  /* Contact form: posts to the company's Power Automate flow, which emails the inquiry.
+     The confirmation appears only after the flow answers OK; otherwise the entries stay and an error offers email. */
+  var form = $('form'), sendBtn = form.querySelector('button[type="submit"]'), sendLbl = sendBtn.querySelector('span'), sending = false;
+  function sendDone(ok) {
+    sending = false; sendBtn.removeAttribute('aria-disabled'); sendLbl.textContent = 'Send message';
+    if (ok) { form.reset(); $('form-wrap').hidden = true; $('sent').hidden = false; $('sent-h').focus(); }
+    else $('send-err').hidden = false;
+  }
+  function send(val) {
+    var url = form.getAttribute('data-endpoint');
+    if (!url || !window.fetch) { sendDone(false); return; }
+    var pt = form.querySelector('input[name="ptype"]:checked');
+    var body = JSON.stringify({
+      name: val('name'), organization: val('org'), email: val('email'),
+      projectType: pt ? pt.parentNode.textContent.trim() : '', message: val('message'),
+      website: form.elements.website ? form.elements.website.value : ''
+    });
+    sending = true; sendBtn.setAttribute('aria-disabled', 'true'); sendLbl.textContent = 'Sending\u2026';
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+    fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, credentials: 'omit', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { clearTimeout(timer); sendDone(r.ok); }, function () { clearTimeout(timer); sendDone(false); });
+  }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (sending) return;
+    $('send-err').hidden = true;
     var val = function (n) { return form.elements[n] && form.elements[n].value ? String(form.elements[n].value).trim() : ''; };
     var errors = {};
     if (!val('name')) errors.name = 'Enter your name.';
@@ -1677,7 +1708,7 @@ html.motion-off{scroll-behavior:auto}
       var target = form.elements[firstBad];
       if (target && !target.tagName) target = target[0];
       if (target) target.focus();
-    } else { $('form-wrap').hidden = true; $('sent').hidden = false; $('sent-h').focus(); }
+    } else send(val);
   });
   $('form-back').addEventListener('click', function () { $('sent').hidden = true; $('form-wrap').hidden = false; $('f-name').focus(); });
 })();
