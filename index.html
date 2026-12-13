@@ -1452,6 +1452,9 @@ html.motion-off{scroll-behavior:auto}
       var target = form.elements[firstBad];
       if (target && !target.tagName) target = target[0];
       if (target) target.focus();
+    } else if (form.elements._honey && form.elements._honey.value) {
+      /* The hidden spam-trap field is filled, so this is a bot, not a person: send nothing, show the usual confirmation */
+      form.reset(); $('form-wrap').hidden = true; $('sent').hidden = false; $('sent-h').focus();
     } else {
       var picked = form.querySelector('input[name="ptype"]:checked');
       var data = {
@@ -1461,8 +1464,7 @@ html.motion-off{scroll-behavior:auto}
         project: picked ? picked.parentNode.querySelector('span').textContent : val('ptype'),
         message: val('message'),
         _subject: 'New inquiry from z21projects.com: ' + val('org'),
-        _template: 'table',
-        _honey: form.elements._honey ? form.elements._honey.value : ''
+        _template: 'table'
       };
       setSending(true);
       fetch(FORM_ENDPOINT, {
