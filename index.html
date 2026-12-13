@@ -292,6 +292,8 @@ html.motion-off{scroll-behavior:auto}
 .chip input:checked+span{background:var(--navy);color:var(--paper)}
 .chip input:focus-visible+span{outline:3px solid var(--teal);outline-offset:2px}
 .form-err{margin:0;padding:12px 14px;border:1.5px solid #B3261E;color:#B3261E;font-size:14.5px;font-weight:500}
+.form-err a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.form .btn[aria-disabled="true"]{opacity:.7;cursor:progress}
 .form .btn{justify-self:start}
 .f-req{margin:0;font-size:14px;font-weight:500}
 .f-note{margin:0;font-size:14px;line-height:1.55;color:var(--navy)}
@@ -620,15 +622,17 @@ html.motion-off{scroll-behavior:auto}
             <textarea id="f-msg" name="message" rows="3" required aria-describedby="err-message"></textarea>
             <p class="err" id="err-message" hidden></p>
           </div>
-          <p class="f-note">Z21 Ltd. will use the details you submit only to respond to your inquiry and to manage our business relationship with you. You are not legally required to provide them, but without them we cannot respond. Your details may be processed on our behalf by our service providers (such as email and hosting). You can request access to or correction of your details at <a href="mailto:oren.v@z21projects.com">oren.v@z21projects.com</a>. See our <a href="privacy.html">Privacy Policy</a>.</p>
+          <div hidden aria-hidden="true"><label for="f-hp">Leave this field empty</label><input id="f-hp" type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+          <p class="f-note">Z21 Ltd. will use the details you submit only to respond to your inquiry and to manage our business relationship with you. You are not legally required to provide them, but without them we cannot respond. Your details may be processed on our behalf by our service providers (such as email, hosting and form delivery). You can request access to or correction of your details at <a href="mailto:oren.v@z21projects.com">oren.v@z21projects.com</a>. See our <a href="privacy.html">Privacy Policy</a>.</p>
           <p class="form-err" id="form-err" role="alert" hidden>Some fields need attention. Check the messages above and submit again.</p>
+          <p class="form-err" id="send-err" role="alert" hidden>Your message could not be sent. Please try again, or email us at <a href="mailto:oren.v@z21projects.com">oren.v@z21projects.com</a>.</p>
           <button type="submit" class="btn"><span>Send message</span><i><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></i></button>
         </form>
       </div>
       <div class="sent" id="sent" role="status" hidden>
         <p class="m">Form status</p>
         <h3 class="d" id="sent-h" tabindex="-1">Thank you for your interest</h3>
-        <p>Online submission is not active yet.</p>
+        <p>Your message has been sent. We will get back to you shortly.</p>
         <button type="button" class="tl" id="form-back" style="background:none;border:0;border-bottom:2px solid currentColor;cursor:pointer">Back to the form</button>
       </div>
     </div>
@@ -1411,10 +1415,19 @@ html.motion-off{scroll-behavior:auto}
     });
   }
 
-  /* Contact form: the page has nowhere to send it, so it never claims a message went out */
-  var form = $('form');
+  /* Contact form: checked here, then delivered by email through FormSubmit.
+     It shows the confirmation only after the service reports that the message went out. */
+  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/oren.v@z21projects.com';
+  var form = $('form'), sendBtn = form.querySelector('button[type="submit"]'), sendLabel = sendBtn.querySelector('span'), sending = false;
+  function setSending(on) {
+    sending = on;
+    sendBtn.setAttribute('aria-disabled', on ? 'true' : 'false');
+    sendLabel.textContent = on ? 'Sending\u2026' : 'Send message';
+  }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (sending) return;
+    $('send-err').hidden = true;
     var val = function (n) { return form.elements[n] && form.elements[n].value ? String(form.elements[n].value).trim() : ''; };
     var errors = {};
     if (!val('name')) errors.name = 'Enter your name.';
@@ -1439,7 +1452,33 @@ html.motion-off{scroll-behavior:auto}
       var target = form.elements[firstBad];
       if (target && !target.tagName) target = target[0];
       if (target) target.focus();
-    } else { $('form-wrap').hidden = true; $('sent').hidden = false; $('sent-h').focus(); }
+    } else {
+      var picked = form.querySelector('input[name="ptype"]:checked');
+      var data = {
+        name: val('name'),
+        organization: val('org'),
+        email: val('email'),
+        project: picked ? picked.parentNode.querySelector('span').textContent : val('ptype'),
+        message: val('message'),
+        _subject: 'New inquiry from z21projects.com: ' + val('org'),
+        _template: 'table',
+        _honey: form.elements._honey ? form.elements._honey.value : ''
+      };
+      setSending(true);
+      fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (d) {
+          return r.ok && (d.success === true || d.success === 'true');
+        });
+      }).catch(function () { return false; }).then(function (ok) {
+        setSending(false);
+        if (ok) { form.reset(); $('form-wrap').hidden = true; $('sent').hidden = false; $('sent-h').focus(); }
+        else { $('send-err').hidden = false; }
+      });
+    }
   });
   $('form-back').addEventListener('click', function () { $('sent').hidden = true; $('form-wrap').hidden = false; $('f-name').focus(); });
 })();
